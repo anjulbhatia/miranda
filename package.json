@@ -1,0 +1,23 @@
+{
+  "name": "miranda",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:app": "nsh run",
+    "dev:web": "nsh run --target web",
+    "dev:tui": "nsh run --target tui",
+    "check": "nsh check",
+    "test:app": "nsh test"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@phosphor-icons/core": "^2.1.1"
+  }
+}

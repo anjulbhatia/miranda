@@ -1,0 +1,20 @@
+{
+  "name": "Miranda",
+  "id": "com.miranda.app",
+  "version": "0.1.0",
+  "build": 1,
+  "entry": "apps/client/App.tsx",
+  "theme": "apps/client/theme.json",
+  "appearance": "system",
+  "schemes": ["miranda"],
+  "tailwind": {
+    "fontFamily": {
+      "display": "Instrument Serif"
+    }
+  },
+  "window": {
+    "title": "Miranda",
+    "defaultSize": { "width": 1180, "height": 800 },
+    "minSize": { "width": 360, "height": 560 }
+  }
+}
