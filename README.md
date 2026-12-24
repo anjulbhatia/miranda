@@ -89,6 +89,25 @@ serif option), `NavigationBar` (floating pill), `Button`, `Badge`, `Chip`,
 `ListSection`, `TextField`, `SnackbarHost` + `snackbar`, `Icon` (65 Phosphor
 icons), `Spinner`, `EmptyState`, `Separator`.
 
+## React Native twin (apps/mobile)
+
+The same app, rebuilt in React Native (Expo SDK 58) for comparison: same
+`@miranda/shared` domain (types, date utils, seed), same storage key
+(`miranda.journal.v1`, AsyncStorage instead of NSH Storage), same three
+screens, hand-rolled SVG donut/line/bar charts (react-native-svg), floating
+pill tabs (text labels  no Phosphor RN package exists). Differences are the
+shell only: fonts via `expo-font`, navigation by state (screens stay mounted
+with `display:none`, same trick as NSH), notifications not ported.
+
+```bash
+bun install                     # monorepo root
+bun run dev:mobile              # expo start (scan with Expo Go, or dev build)
+cd apps/mobile && bunx expo prebuild --platform android   # generate android/
+```
+
+Android project is generated (CNG) and gitignored  `android-rn.yml` (below)
+regenerates it in CI and builds a debug APK with Gradle.
+
 ## CI / packaging (GitHub Actions)
 
 Workflows in `.github/workflows/`:
@@ -98,6 +117,7 @@ Workflows in `.github/workflows/`:
 | `ci.yml` | push to `main`, PRs, manual | Windows | — (nsh check + tests gate) |
 | `android.yml` | `v*` tags, manual | Ubuntu | `Miranda.apk` (debug-signed; release via secrets) |
 | `windows.yml` | `v*` tags, manual | Windows | app dir + `.zip` + `<Name>-setup.exe` installer |
+| `android-rn.yml` | `v*` tags, manual | Ubuntu | RN twin APK (Expo prebuild + Gradle debug) |
 
 Both packaging workflows install Bun + the NSH CLI, run `nsh check`, then
 `nsh package --target <android|windows> --app-version <tag> --build <run #>`

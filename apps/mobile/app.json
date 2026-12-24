@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "Miranda",
+    "slug": "miranda",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "miranda",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.miranda.app"
+    },
+    "android": {
+      "package": "com.miranda.app",
+      "versionCode": 1,
+      "adaptiveIcon": {}
+    },
+    "plugins": ["expo-font"]
+  }
+}

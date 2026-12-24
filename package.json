@@ -11,13 +11,11 @@
     "dev:web": "nsh run --target web",
     "dev:tui": "nsh run --target tui",
     "check": "nsh check",
-    "test:app": "nsh test"
+    "test:app": "nsh test",
+    "dev:mobile": "bun --cwd apps/mobile run start"
   },
   "devDependencies": {
     "@types/bun": "latest",
     "typescript": "^5.9.3"
-  },
-  "dependencies": {
-    "@phosphor-icons/core": "^2.1.1"
   }
 }
