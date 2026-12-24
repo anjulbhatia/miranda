@@ -1,0 +1,52 @@
+name: Windows package
+
+# Builds the Windows package (app directory, .zip and <Name>-setup.exe installer)
+# with `nsh package --target windows` on a GitHub-hosted Windows runner and
+# uploads it as a workflow artifact. Run on version tags (v*) or manually.
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows package
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install NSH CLI
+        shell: pwsh
+        run: |
+          irm https://nsh.dev/install.ps1 | iex
+          "$env:LOCALAPPDATA\nsh\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+          nsh --version
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Type-check the app
+        run: nsh check
+
+      - name: Package Windows app
+        shell: pwsh
+        run: |
+          $version = if ($env:GITHUB_REF_NAME -like 'v*') { $env:GITHUB_REF_NAME.TrimStart('v') } else { '0.1.0' }
+          nsh package --target windows --app-version $version --build $env:GITHUB_RUN_NUMBER
+          Get-ChildItem .nsh\out
+
+      - name: Upload Windows package
+        uses: actions/upload-artifact@v4
+        with:
+          name: miranda-windows-${{ github.ref_name }}
+          path: .nsh/out/**
+          if-no-files-found: error

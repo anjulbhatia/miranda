@@ -1,0 +1,39 @@
+name: CI
+
+# Fast gate on every push/PR: type-check + headless UI tests.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check + test
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install NSH CLI
+        shell: pwsh
+        run: |
+          irm https://nsh.dev/install.ps1 | iex
+          "$env:LOCALAPPDATA\nsh\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+          nsh --version
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Type-check the app
+        run: nsh check
+
+      - name: Headless UI tests
+        run: nsh test
